@@ -23,7 +23,9 @@
 
   "remoteEnv": {
     "CC": "gcc",
-    "CXX": "g++"
+    "CXX": "g++",
+    // uv cache and the bind-mounted workspace may be on different filesystems.
+    "UV_LINK_MODE": "copy"
   },
 
   "postCreateCommand": "sudo chown -R vscode:vscode cpp_build && uv sync --frozen --group lint --group test && uv run --frozen pre-commit install && gcc --version && g++ --version && clang --version && clang-tidy --version && uv run --frozen clang-format --version && cmake --version && ninja --version && cmake --list-presets",
